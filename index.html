@@ -1,0 +1,991 @@
+addis012
+temerrealestate
+Repository navigation
+Code
+Issues
+Pull requests
+Agents
+Actions
+Projects
+Wiki
+Security and quality
+Insights
+Settings
+temerrealestate
+/index.html
+Go to file
+t
+T
+ 
+
+Code
+
+Blame
+967 lines (844 loc) · 27.5 KB
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Temer Real Estate | Temer Properties Addis Ababa | Apartments & Investment Property</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Temer Real Estate and Temer Properties in Addis Ababa, Ethiopia. Explore apartments in Addis Ababa, premium investment property, and trusted real estate solutions. Call Temer Real Estate at 0903994798 today." />
+  <meta name="keywords" content="Temer Real Estate, Temer Properties, Temer Real Estate phone number, real estate in Addis Ababa, apartment in Addis Ababa, Addis Ababa property, Ethiopia real estate, Temer Properties Addis Ababa, property investment Addis Ababa, homes in Addis Ababa" />
+  <meta name="author" content="Temer Properties" />
+  <meta name="robots" content="index, follow" />
+  <meta name="language" content="English" />
+  <meta name="revisit-after" content="7 days" />
+
+  <link rel="canonical" href="https://temerrealestatesales.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Temer Real Estate | Temer Properties Addis Ababa" />
+  <meta property="og:description" content="Trusted real estate in Addis Ababa. Discover apartments, investment property, and premium real estate opportunities with Temer Properties." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://temerrealestatesales.com/" />
+  <meta property="og:image" content="https://temerrealestatesales.com/logo.png" />
+  <meta property="og:site_name" content="Temer Properties" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Temer Real Estate | Temer Properties Addis Ababa" />
+  <meta name="twitter:description" content="Temer Properties is a trusted name in Ethiopian real estate, offering apartments and investment opportunities in Addis Ababa." />
+  <meta name="twitter:image" content="https://temerrealestatesales.com/logo.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --green:#7fae2e;
+      --green-deep:#41611a;
+      --forest:#0c1a0e;
+      --forest-2:#12240f;
+      --gold:#d9b46a;
+      --gold-soft:#f0d9a6;
+      --gold-dark:#a9803a;
+      --clay:#c8703f;
+      --card:#14231a;
+      --card-line:rgba(217,180,106,.16);
+      --hairline:rgba(255,255,255,.10);
+      --text:#f6f4ec;
+      --muted:#c7d0b9;
+      --radius-lg:26px;
+      --radius-md:18px;
+      --shadow:0 24px 60px rgba(0,0,0,.55);
+      --serif:'Fraunces', Georgia, serif;
+      --sans:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      --wa:#25d366;
+      --wa-light:#5bf08f;
+      --wa-ink:#04220f;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    @media (prefers-reduced-motion: reduce){
+      *{
+        animation-duration:.001ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.001ms !important;
+      }
+    }
+
+    body{
+      margin:0;
+      font-family:var(--sans);
+      min-height:100vh;
+      background:
+        radial-gradient(900px 480px at 12% -6%, rgba(127,174,46,.22), transparent 60%),
+        radial-gradient(760px 460px at 92% 12%, rgba(217,180,106,.16), transparent 62%),
+        linear-gradient(160deg, #081208 0%, var(--forest) 46%, #0a160a 100%);
+      color:var(--text);
+      line-height:1.6;
+      position:relative;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.05;
+      background-image:
+        repeating-linear-gradient(45deg, var(--gold) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(-45deg, var(--gold) 0 1px, transparent 1px 26px);
+      mask-image:radial-gradient(1100px 700px at 50% 0%, #000 0%, transparent 72%);
+    }
+
+    .wrapper{
+      width:100%;
+      max-width:980px;
+      margin:0 auto;
+      padding:38px 16px 48px;
+      position:relative;
+      z-index:1;
+    }
+
+    .container{
+      width:100%;
+      max-width:720px;
+      margin:0 auto;
+      background:linear-gradient(180deg, rgba(29,46,25,.92), var(--card) 60%);
+      border:1px solid var(--card-line);
+      border-radius:32px;
+      box-shadow:var(--shadow);
+      padding:0 0 30px;
+      text-align:center;
+      overflow:hidden;
+      position:relative;
+      animation:rise .7s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    /* Site visit button */
+    .site-visit{
+      position:absolute;
+      top:19px;
+      right:18px;
+      z-index:5;
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      text-decoration:none;
+      background:linear-gradient(135deg, #ff9d3d, var(--clay));
+      color:#241305;
+      font-family:var(--sans);
+      font-weight:800;
+      font-size:12.5px;
+      letter-spacing:.2px;
+      padding:9px 14px 9px 11px;
+      border-radius:999px;
+      box-shadow:0 10px 22px rgba(200,112,63,.45), 0 0 0 1px rgba(255,255,255,.18) inset;
+      animation:pulse-glow 2.6s ease-in-out infinite;
+      transition:transform .18s ease, filter .18s ease;
+    }
+
+    .site-visit:hover,
+    .site-visit:focus-visible{
+      transform:translateY(-2px) scale(1.03);
+      filter:brightness(1.08);
+    }
+
+    .site-visit:focus-visible{
+      outline:2px solid var(--gold-soft);
+      outline-offset:3px;
+    }
+
+    .site-visit .sv-dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#241305;
+      flex-shrink:0;
+    }
+
+    @keyframes pulse-glow{
+      0%,100%{
+        box-shadow:0 10px 22px rgba(200,112,63,.45), 0 0 0 1px rgba(255,255,255,.18) inset;
+      }
+      50%{
+        box-shadow:0 10px 30px rgba(255,157,61,.65), 0 0 0 1px rgba(255,255,255,.28) inset;
+      }
+    }
+
+    @media (max-width:640px){
+      .site-visit{
+        top:7px;
+        right:12px;
+        font-size:11.5px;
+        padding:8px 12px 8px 10px;
+      }
+    }
+
+    @keyframes rise{
+      from{opacity:0; transform:translateY(18px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    /* Decorative ribbon */
+    .ribbon{
+      height:9px;
+      width:100%;
+      background:repeating-linear-gradient(
+        90deg,
+        var(--gold) 0 18px,
+        var(--green) 18px 36px,
+        var(--clay) 36px 54px
+      );
+      background-size:54px 100%;
+    }
+
+    /* WhatsApp banner */
+    .wa-top{
+      padding:20px 26px 8px;
+      display:flex;
+      justify-content:center;
+      position:relative;
+      z-index:6;
+    }
+
+    .wa-cta{
+      position:relative;
+      display:block;
+      width:100%;
+      max-width:640px;
+      border-radius:22px;
+      text-decoration:none;
+      color:var(--wa-ink);
+      animation:wa-breathe 2.4s ease-in-out infinite;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    .wa-ring{
+      position:absolute;
+      inset:0;
+      border-radius:22px;
+      pointer-events:none;
+      box-shadow:0 0 0 0 rgba(37,211,102,.75);
+      animation:wa-ripple 2.2s ease-out infinite;
+    }
+
+    .wa-ring.r2{animation-delay:1.1s;}
+
+    .wa-face{
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:16px;
+      padding:16px 22px;
+      border-radius:22px;
+      background:linear-gradient(135deg, var(--wa-light) 0%, var(--wa) 48%, #1db954 100%);
+      border:2px solid rgba(255,255,255,.55);
+      box-shadow:
+        0 16px 38px rgba(37,211,102,.5),
+        0 0 0 1px rgba(0,0,0,.12),
+        inset 0 2px 0 rgba(255,255,255,.55);
+      transition:filter .18s ease;
+    }
+
+    .wa-cta:hover .wa-face,
+    .wa-cta:focus-visible .wa-face{
+      filter:brightness(1.07) saturate(1.1);
+    }
+
+    .wa-cta:focus-visible{
+      outline:3px solid var(--gold-soft);
+      outline-offset:5px;
+    }
+
+    .wa-cta:active{
+      animation-play-state:paused;
+      transform:scale(.98);
+    }
+
+    .wa-shine{
+      position:absolute;
+      top:-10%;
+      bottom:-10%;
+      left:-60%;
+      width:38%;
+      background:linear-gradient(100deg, transparent, rgba(255,255,255,.7), transparent);
+      transform:skewX(-20deg);
+      pointer-events:none;
+      animation:wa-sweep 3s ease-in-out infinite;
+    }
+
+    .wa-icon{
+      flex-shrink:0;
+      width:54px;
+      height:54px;
+      border-radius:50%;
+      background:var(--wa-ink);
+      color:var(--wa);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 6px 14px rgba(0,0,0,.3);
+      animation:wa-ring-phone 3s ease-in-out infinite;
+      transform-origin:50% 60%;
+    }
+
+    .wa-icon svg{
+      width:30px;
+      height:30px;
+      fill:currentColor;
+      display:block;
+    }
+
+    .wa-copy{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      text-align:left;
+      min-width:0;
+    }
+
+    .wa-title{
+      font-family:var(--sans);
+      font-weight:800;
+      font-size:clamp(16px, 3.4vw, 22px);
+      line-height:1.18;
+      letter-spacing:-.2px;
+    }
+
+    .wa-sub{
+      margin-top:5px;
+      font-weight:700;
+      font-size:14px;
+      letter-spacing:.4px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .wa-sub::before{
+      content:"";
+      width:9px;
+      height:9px;
+      border-radius:50%;
+      background:var(--wa-ink);
+      animation:wa-blink 1.1s ease-in-out infinite;
+      flex-shrink:0;
+    }
+
+    .wa-go{
+      flex-shrink:0;
+      font-size:28px;
+      font-weight:800;
+      line-height:1;
+      animation:wa-nudge 1.3s ease-in-out infinite;
+    }
+
+    @keyframes wa-breathe{
+      0%,100%{transform:scale(1);}
+      50%{transform:scale(1.03);}
+    }
+
+    @keyframes wa-ripple{
+      0%{box-shadow:0 0 0 0 rgba(37,211,102,.75);}
+      100%{box-shadow:0 0 0 16px rgba(37,211,102,0);}
+    }
+
+    @keyframes wa-sweep{
+      0%{left:-60%;}
+      50%,100%{left:130%;}
+    }
+
+    @keyframes wa-ring-phone{
+      0%,55%,100%{transform:rotate(0);}
+      6%{transform:rotate(-16deg);}
+      12%{transform:rotate(14deg);}
+      18%{transform:rotate(-12deg);}
+      24%{transform:rotate(10deg);}
+      30%{transform:rotate(-6deg);}
+      36%{transform:rotate(0);}
+    }
+
+    @keyframes wa-blink{
+      0%,100%{opacity:1; transform:scale(1);}
+      50%{opacity:.25; transform:scale(.7);}
+    }
+
+    @keyframes wa-nudge{
+      0%,100%{transform:translateX(0);}
+      50%{transform:translateX(6px);}
+    }
+
+    .hero{
+      padding:40px 26px 6px;
+      position:relative;
+    }
+
+    .logo{
+      width:132px;
+      height:132px;
+      margin:0 auto 18px;
+      border-radius:50%;
+      border:2px solid var(--gold);
+      background:#ffffff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      box-shadow:0 12px 30px rgba(0,0,0,.35), 0 0 0 6px rgba(217,180,106,.08);
+    }
+
+    .logo img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      padding:12px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      background:rgba(217,180,106,.12);
+      color:var(--gold-soft);
+      border:1px solid rgba(217,180,106,.35);
+      padding:8px 16px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      margin-bottom:18px;
+    }
+
+    .badge::before{
+      content:"";
+      width:6px;
+      height:6px;
+      border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 0 3px rgba(127,174,46,.25);
+    }
+
+    h1{
+      margin:6px 0 10px;
+      font-family:var(--serif);
+      font-weight:600;
+      font-size:clamp(30px,5vw,40px);
+      line-height:1.14;
+      color:var(--gold-soft);
+      letter-spacing:.2px;
+    }
+
+    .subtitle{
+      margin:0 auto 22px;
+      color:var(--muted);
+      font-size:15.5px;
+      max-width:560px;
+    }
+
+    .intro{
+      margin:0 auto 26px;
+      color:#eef1e4;
+      font-size:15px;
+      max-width:610px;
+      text-align:left;
+      background:rgba(0,0,0,.14);
+      border:1px solid var(--hairline);
+      border-radius:var(--radius-md);
+      padding:16px 18px;
+    }
+
+    .intro strong{color:var(--gold-soft);}
+
+    .btn-grid{
+      display:grid;
+      gap:13px;
+      margin:6px 0 6px;
+      padding:0 26px;
+    }
+
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:16px 18px;
+      border-radius:var(--radius-md);
+      text-decoration:none;
+      background:linear-gradient(135deg, var(--green) 0%, var(--green-deep) 100%);
+      color:#fbfff2;
+      font-weight:700;
+      font-size:15px;
+      box-shadow:0 12px 26px rgba(65,97,26,.35);
+      transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .btn.secondary{
+      background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color:#221808;
+      box-shadow:0 12px 26px rgba(169,128,58,.35);
+    }
+
+    .btn:hover,
+    .btn:focus-visible{
+      transform:translateY(-3px);
+      filter:brightness(1.06);
+      box-shadow:0 16px 32px rgba(0,0,0,.4);
+    }
+
+    .btn:focus-visible{
+      outline:2px solid var(--gold-soft);
+      outline-offset:3px;
+    }
+
+    .left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-align:left;
+    }
+
+    .icon{
+      width:40px;
+      height:40px;
+      border-radius:12px;
+      background:rgba(0,0,0,.2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:19px;
+      flex-shrink:0;
+    }
+
+    .btn small{
+      display:block;
+      font-weight:600;
+      opacity:.92;
+      font-size:13px;
+      margin-top:2px;
+      letter-spacing:.3px;
+    }
+
+    .divider{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:28px 26px 0;
+      color:var(--muted);
+      font-size:11px;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+    }
+
+    .divider::before,
+    .divider::after{
+      content:"";
+      height:1px;
+      flex:1;
+      background:linear-gradient(90deg, transparent, var(--hairline), transparent);
+    }
+
+    .section{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border:1px solid var(--hairline);
+      border-radius:var(--radius-md);
+      padding:24px 22px;
+      margin:20px 26px 0;
+      text-align:left;
+    }
+
+    .section h2{
+      margin:0 0 12px;
+      font-family:var(--serif);
+      font-weight:600;
+      font-size:22px;
+      color:var(--gold-soft);
+    }
+
+    .section p{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    .section p:last-of-type{margin-bottom:0;}
+
+    .highlights{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+      gap:12px;
+      margin-top:14px;
+    }
+
+    .highlight{
+      background:var(--card2, #182a17);
+      border:1px solid var(--hairline);
+      border-radius:16px;
+      padding:16px 14px;
+      text-align:center;
+      transition:border-color .18s ease, transform .18s ease;
+    }
+
+    .highlight:hover{
+      border-color:rgba(217,180,106,.4);
+      transform:translateY(-2px);
+    }
+
+    .highlight .h-icon{
+      font-size:20px;
+      margin-bottom:6px;
+    }
+
+    .highlight strong{
+      display:block;
+      color:var(--gold);
+      font-family:var(--serif);
+      font-size:19px;
+      margin-bottom:4px;
+    }
+
+    .highlight span{
+      color:var(--muted);
+      font-size:13.5px;
+    }
+
+    .cta-text{
+      color:var(--gold-soft) !important;
+      font-weight:700;
+      margin-top:10px;
+      font-size:15px;
+    }
+
+    .phone-highlight{
+      display:inline-block;
+      color:var(--gold-soft);
+      font-weight:800;
+      letter-spacing:.4px;
+    }
+
+    footer{
+      margin-top:30px;
+      padding:18px 26px 0;
+      font-size:12px;
+      color:var(--muted);
+      text-align:center;
+      border-top:1px solid var(--hairline);
+    }
+
+    footer .foot-inner{padding-top:16px;}
+
+    .sr-only{
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+      white-space:nowrap;
+      border:0;
+    }
+
+    @media (max-width:640px){
+      .hero{padding:30px 18px 4px;}
+      .btn-grid{padding:0 18px;}
+      .section{margin:18px 18px 0; padding:20px 16px;}
+      .divider{margin:24px 18px 0;}
+
+      h1{font-size:26px;}
+
+      .logo{
+        width:112px;
+        height:112px;
+      }
+
+      .section h2{font-size:19px;}
+
+      .wa-top{padding:16px 16px 6px;}
+      .wa-face{gap:12px; padding:13px 14px; border-radius:20px;}
+      .wa-cta,
+      .wa-ring{border-radius:20px;}
+      .wa-icon{width:46px; height:46px;}
+      .wa-icon svg{width:26px; height:26px;}
+      .wa-sub{font-size:13px;}
+      .wa-go{font-size:24px;}
+
+      :root{
+        --green:#8fd633;
+        --green-deep:#3f7a12;
+        --gold:#ffcf6b;
+        --gold-soft:#ffe6ad;
+        --gold-dark:#e0a53a;
+        --clay:#ff7a3d;
+      }
+
+      body{
+        background:
+          radial-gradient(700px 420px at 15% -8%, rgba(143,214,51,.34), transparent 62%),
+          radial-gradient(620px 400px at 95% 8%, rgba(255,207,107,.26), transparent 62%),
+          linear-gradient(160deg, #081208 0%, var(--forest) 46%, #0a160a 100%);
+      }
+
+      .badge{
+        background:rgba(255,207,107,.18);
+        border-color:rgba(255,207,107,.45);
+      }
+
+      .btn{
+        background:linear-gradient(135deg, var(--green) 0%, var(--green-deep) 100%);
+        box-shadow:0 12px 24px rgba(63,122,18,.5);
+      }
+
+      .btn.secondary{
+        background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+        box-shadow:0 12px 24px rgba(224,165,58,.5);
+      }
+
+      .highlight strong{color:var(--gold);}
+      .phone-highlight{color:var(--gold);}
+
+      .ribbon{
+        background:repeating-linear-gradient(
+          90deg,
+          var(--gold) 0 18px,
+          var(--green) 18px 36px,
+          var(--clay) 36px 54px
+        );
+        background-size:54px 100%;
+      }
+    }
+  </style>
+
+  <!-- Google Ads Tag -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17623758547"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17623758547');
+  </script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "Temer Properties",
+    "alternateName": "Temer Real Estate",
+    "url": "https://temerrealestatesales.com/",
+    "logo": "https://temerrealestatesales.com/logo.png",
+    "image": "https://temerrealestatesales.com/logo.png",
+    "telephone": "+251903994798",
+    "description": "Temer Properties, established in 2010, is one of Ethiopia's leading real estate companies, trusted for delivering over 11 projects and offering apartments and investment opportunities in Addis Ababa.",
+    "areaServed": {
+      "@type": "City",
+      "name": "Addis Ababa"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Addis Ababa",
+      "addressCountry": "ET"
+    },
+    "foundingDate": "2010",
+    "sameAs": [
+      "https://temerrealestatesales.com/"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <main class="wrapper">
+    <section class="container">
+      <div class="ribbon" aria-hidden="true"></div>
+
+      <!-- Main WhatsApp Banner -->
+      <div class="wa-top">
+        <a
+          class="wa-cta"
+          href="https://wa.me/251903994798?text=Hello%20Temer%20Real%20Estate%2C%20I%20need%20more%20information%20about%20real%20estate%20in%20Addis%20Ababa."
+          target="_blank"
+          rel="noopener"
+          aria-label="Contact Temer Real Estate on WhatsApp, number 0903994798"
+        >
+          <span class="wa-ring" aria-hidden="true"></span>
+          <span class="wa-ring r2" aria-hidden="true"></span>
+
+          <span class="wa-face">
+            <span class="wa-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </span>
+
+            <span class="wa-copy">
+              <span class="wa-title">Contact Temer Real Estate on WhatsApp</span>
+              <span class="wa-sub">0903994798 · Tap to chat</span>
+            </span>
+
+            <span class="wa-go" aria-hidden="true">›</span>
+            <span class="wa-shine" aria-hidden="true"></span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Hero Section -->
+      <div class="hero">
+        <a
+          class="site-visit"
+          href="tel:+251903994798"
+          aria-label="Call Temer Properties to book a site visit, phone number 0903994798"
+        >
+          <span class="sv-dot" aria-hidden="true"></span>
+          Book Site Visit
+        </a>
+
+        <div class="logo">
+          <img src="logo.png" alt="Temer Properties logo - Temer Real Estate Addis Ababa Ethiopia">
+        </div>
+
+        <div class="badge">Trusted Real Estate in Addis Ababa</div>
+
+        <h1>Temer Real Estate &amp; Temer Properties</h1>
+
+        <p class="subtitle">
+          Premium apartments in Addis Ababa, smart property investment opportunities, and trusted real estate solutions in Ethiopia.
+        </p>
+
+        <p class="intro">
+          <strong>Temer Properties</strong>, established in <strong>2010</strong>, has grown to become one of Ethiopia's leading real estate companies. Over the years, Temer has built a solid reputation for delivering over <strong>11+ projects</strong>. With a commitment to excellence and customer satisfaction, <strong>Temer Property</strong> continues to be a trusted name in the Ethiopian real estate market, providing innovative solutions and transforming the landscape of the country's property industry.
+        </p>
+      </div>
+
+      <!-- Contact Buttons -->
+      <div class="btn-grid">
+
+        <a
+          class="btn"
+          href="tel:+251903994798"
+          aria-label="Call Temer Real Estate at 0903994798"
+        >
+          <div class="left">
+            <div class="icon">📞</div>
+            <span>
+              Call Temer Real Estate
+              <br>
+              <small>0903994798</small>
+            </span>
+          </div>
+          <div>›</div>
+        </a>
+
+        <a
+          class="btn"
+          href="https://wa.me/251903994798?text=Hello%20Temer%20Properties%2C%20I%20need%20more%20information%20about%20real%20estate%20in%20Addis%20Ababa."
+          target="_blank"
+          rel="noopener"
+          aria-label="Chat with Temer Properties on WhatsApp at 0903994798"
+        >
+          <div class="left">
+            <div class="icon">💬</div>
+            <span>
+              WhatsApp Temer Properties
+              <br>
+              <small>0903994798</small>
+            </span>
+          </div>
+          <div>›</div>
+        </a>
+
+        <a
+          class="btn secondary"
+          href="https://temerrealestatesales.com/"
+          target="_blank"
+          rel="noopener"
+          aria-label="Visit Temer Properties website"
+        >
+          <div class="left">
+            <div class="icon">🌐</div>
+            <span>Visit Website</span>
+          </div>
+          <div>›</div>
+        </a>
+
+        <a
+          class="btn secondary"
+          href="https://share.google/Sbk4VtdJ1nL5pbZ3s"
+          target="_blank"
+          rel="noopener"
+          aria-label="View Temer Properties office location"
+        >
+          <div class="left">
+            <div class="icon">📍</div>
+            <span>Office Location</span>
+          </div>
+          <div>›</div>
+        </a>
+
+      </div>
+
+      <div class="divider">Why Temer</div>
+
+      <!-- Why Choose Temer -->
+      <section class="section">
+        <h2>Why Choose Temer Properties in Addis Ababa?</h2>
+
+        <p>
+          If you are searching for <strong>real estate in Addis Ababa</strong> or looking for an <strong>apartment in Addis Ababa</strong>, Temer Properties offers trusted expertise, quality developments, and long-term value. Whether you want a dream home, a family apartment, or a profitable property investment, Temer Real Estate is ready to help you make the right decision.
+        </p>
+
+        <p>
+          Looking to make a smart real estate investment in one of Africa's fastest-growing cities? <strong>Now is the time.</strong> Opportunities like this don't last—secure your dream home or investment property in Addis Ababa today before prices rise.
+        </p>
+
+        <p class="cta-text">
+          📞 Contact Temer Properties now and get more information about available apartments, investment options, and premium properties in Addis Ababa.
+        </p>
+
+        <div class="highlights">
+          <div class="highlight">
+            <div class="h-icon">🏛️</div>
+            <strong>2010</strong>
+            <span>Established and growing strong</span>
+          </div>
+
+          <div class="highlight">
+            <div class="h-icon">🏗️</div>
+            <strong>11+ Projects</strong>
+            <span>Delivered with trust and quality</span>
+          </div>
+
+          <div class="highlight">
+            <div class="h-icon">📍</div>
+            <strong>Addis Ababa</strong>
+            <span>Prime real estate opportunities</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Phone Number Section -->
+      <section class="section">
+        <h2>Temer Real Estate Phone Number</h2>
+
+        <p>
+          To speak directly with the team, call
+          <strong>
+            Temer Real Estate phone number:
+            <span class="phone-highlight">0903994798</span>
+          </strong>.
+          You can also contact Temer Properties on WhatsApp for fast support, property details, apartment information, and investment guidance in Addis Ababa.
+        </p>
+      </section>
+
+      <h2 class="sr-only">Temer Properties Addis Ababa Real Estate</h2>
+
+      <p class="sr-only">
+        Temer Real Estate is a trusted real estate company in Addis Ababa, Ethiopia, offering apartments in Addis Ababa, property investment opportunities, and premium housing solutions.
+      </p>
+
+      <!-- Footer -->
+      <footer>
+        <div class="foot-inner">
+          © <span id="year"></span> Temer Properties • Temer Real Estate Addis Ababa
+        </div>
+      </footer>
+
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+```
