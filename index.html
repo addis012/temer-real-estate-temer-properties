@@ -730,6 +730,7 @@
     gtag('js', new Date());
     gtag('config', 'AW-17623758547');
 gtag('config', 'AW-18403090132');
+gtag('config', 'AW-18640052440');
   </script>
 
   <!-- Structured Data -->
@@ -764,6 +765,7 @@ gtag('config', 'AW-18403090132');
 (function () {
   var CALL_CLICK = 'AW-18403090132/D_ibCK_T7qcdENS9o8dE';
   var WHATSAPP_CLICK = 'AW-18403090132/mOGGCPy59qcdENS9o8dE';
+  var CONTACT_ACCOUNT_2 = 'AW-18640052440/iWojCKDWhM8dENjBorhF'; // Contact conversion in Google Ads account 633-713-5658
   var KEY = 'temer_ad_click';
 
   // 1. Remember the Google Ads click ID (gclid, or gbraid/wbraid on iPhone) for 90 days
@@ -821,6 +823,7 @@ gtag('config', 'AW-18403090132');
 
     if (typeof gtag === 'function' && firstToday(type)) {
       gtag('event', 'conversion', { 'send_to': sendTo, 'transport_type': 'beacon' });
+      gtag('event', 'conversion', { 'send_to': CONTACT_ACCOUNT_2, 'transport_type': 'beacon' });
     }
   }, true);
 })();
