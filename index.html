@@ -1,27 +1,3 @@
-addis012
-temerrealestate
-Repository navigation
-Code
-Issues
-Pull requests
-Agents
-Actions
-Projects
-Wiki
-Security and quality
-Insights
-Settings
-temerrealestate
-/index.html
-Go to file
-t
-T
- 
-
-Code
-
-Blame
-967 lines (844 loc) · 27.5 KB
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -783,20 +759,69 @@ gtag('config', 'AW-18403090132');
     ]
   }
   </script>
-<!-- Google Ads conversion tracking (AW-18403090132): Call Click + WhatsApp Click -->
+<!-- Google Ads conversion tracking (AW-18403090132): Call Click + WhatsApp Click, with ad click ID for lead-quality reporting -->
 <script>
 (function () {
   var CALL_CLICK = 'AW-18403090132/D_ibCK_T7qcdENS9o8dE';
   var WHATSAPP_CLICK = 'AW-18403090132/mOGGCPy59qcdENS9o8dE';
+  var KEY = 'temer_ad_click';
+
+  // 1. Remember the Google Ads click ID (gclid, or gbraid/wbraid on iPhone) for 90 days
+  try {
+    var p = new URLSearchParams(location.search);
+    var names = ['gclid', 'gbraid', 'wbraid'];
+    for (var i = 0; i < names.length; i++) {
+      if (p.get(names[i])) {
+        localStorage.setItem(KEY, JSON.stringify({ k: names[i], id: p.get(names[i]), t: Date.now() }));
+        break;
+      }
+    }
+  } catch (e) {}
+  function adClick() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s && Date.now() - s.t < 90 * 864e5) return s;
+    } catch (e) {}
+    return null;
+  }
+
+  // 2. Count each channel once per visitor per day (repeat taps are not extra leads)
+  function firstToday(type) {
+    try {
+      var k = 'temer_conv_' + type, today = new Date().toDateString();
+      if (localStorage.getItem(k) === today) return false;
+      localStorage.setItem(k, today);
+    } catch (e) {}
+    return true;
+  }
+
   document.addEventListener('click', function (event) {
     var link = event.target.closest ? event.target.closest('a[href]') : null;
-    if (!link || typeof gtag !== 'function') return;
+    if (!link) return;
     var href = (link.getAttribute('href') || '').toLowerCase();
-    var sendTo = null;
-    if (href.indexOf('tel:') === 0) { sendTo = CALL_CLICK; }
-    else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1 || href.indexOf('whatsapp://') === 0) { sendTo = WHATSAPP_CLICK; }
-    if (!sendTo) return;
-    gtag('event', 'conversion', { 'send_to': sendTo, 'transport_type': 'beacon' });
+    var type = null, sendTo = null;
+    if (href.indexOf('tel:') === 0) { type = 'call'; sendTo = CALL_CLICK; }
+    else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) { type = 'whatsapp'; sendTo = WHATSAPP_CLICK; }
+    if (!type) return;
+
+    // 3. Add the ad reference to the WhatsApp message so qualified chats can be reported back to Google Ads
+    if (type === 'whatsapp') {
+      var c = adClick();
+      if (c) {
+        try {
+          var u = new URL(link.href);
+          var txt = u.searchParams.get('text') || '';
+          if (txt.indexOf('Ref:') === -1) {
+            u.searchParams.set('text', txt + '\n\nRef: ' + c.k + '=' + c.id);
+            link.href = u.toString();
+          }
+        } catch (e) {}
+      }
+    }
+
+    if (typeof gtag === 'function' && firstToday(type)) {
+      gtag('event', 'conversion', { 'send_to': sendTo, 'transport_type': 'beacon' });
+    }
   }, true);
 })();
 </script>
@@ -1006,4 +1031,3 @@ gtag('config', 'AW-18403090132');
   </script>
 </body>
 </html>
-```
