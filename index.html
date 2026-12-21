@@ -78,7 +78,7 @@ gtag('config', 'AW-18640052440');
   <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#FBFBF6;color:#232A15;font-family:"Noto Sans Ethiopic",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;padding-bottom:76px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#FBFBF6;color:#232A15;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55;padding-bottom:76px;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit}
 .tm-wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 16px}
@@ -164,7 +164,7 @@ button{font:inherit}
 
 
 <body>
-<div class="tm-announce">🔥 በፍጥነት እየተሸጡ ያሉ ሱቆች እና አፓርትመንቶች ከ Temer</div>
+<div class="tm-announce">🔥 Limited-time property opportunities from Temer Properties</div>
 
 <header class="tm-top">
   <div class="tm-wrap tm-top-in">
@@ -176,25 +176,25 @@ button{font:inherit}
 <main id="top" class="tm-wrap">
   <a class="tm-bigcall" href="tel:+251961435054">
     <span class="tm-bigcall-ico" aria-hidden="true">📞</span>
-    <span class="tm-bigcall-txt"><b>ይደውሉ – ንብረት ይምረጡ</b><small>Call Temer · 0961 435 054 · choose the property you want</small></span>
+    <span class="tm-bigcall-txt"><b>Call Now – Find Your Property</b><small>Call Temer · 0961 435 054 · Choose the property you want</small></span>
     <span class="tm-bigcall-go" aria-hidden="true">›</span>
   </a>
 
   <section class="tm-hero">
     <div class="tm-lights" aria-hidden="true"></div>
-    <div class="tm-kick">TEMER REAL ESTATE · ቴምር ሪል እስቴት</div>
-    <span class="tm-xmas">🎄 መልካም ገና</span>
-    <h1>ከ ቴምር ሪል እስቴት ምን መግዛት ይፈልጋሉ?</h1>
+    <div class="tm-kick">TEMER REAL ESTATE · TEMER PROPERTIES</div>
+    <span class="tm-xmas">🎄 Merry Christmas</span>
+    <h1>What Would You Like to Buy from Temer Real Estate?</h1>
     <div class="tm-opts">
       <button type="button" class="tm-opt" data-go="home">
         <span class="tm-opt-ico">🏠</span>
-        <span class="tm-opt-t">ቤት / አፓርትመንት</span>
+        <span class="tm-opt-t">House / Apartment</span>
         <span class="tm-opt-s">Apartment</span>
         <span class="tm-opt-go">→</span>
       </button>
       <button type="button" class="tm-opt" data-go="shop">
         <span class="tm-opt-ico">🏪</span>
-        <span class="tm-opt-t">ሱቅ / Shop</span>
+        <span class="tm-opt-t">Shop / Office</span>
         <span class="tm-opt-s">Shop &amp; Office</span>
         <span class="tm-opt-go">→</span>
       </button>
@@ -202,12 +202,12 @@ button{font:inherit}
   </section>
 
   <section id="properties" class="tm-sec">
-    <h2 class="tm-h2">በፍጥነት እየተሸጡ ያሉ ንብረቶችን መርጠው ይደውሉ</h2>
-    <p class="tm-lead">Choose a property and call us directly · ንብረቱን ይምረጡ እና በቀጥታ ይደውሉ</p>
+    <h2 class="tm-h2">Explore Available Properties and Call Us</h2>
+    <p class="tm-lead">Choose a property and call us directly.</p>
     <div class="tm-filter" id="tm-filter">
-      <button type="button" class="tm-f on" data-f="all">ሁሉም</button>
-      <button type="button" class="tm-f" data-f="home">ቤት / አፓርትመንት</button>
-      <button type="button" class="tm-f" data-f="shop">ሱቅ / Shop</button>
+      <button type="button" class="tm-f on" data-f="all">All Properties</button>
+      <button type="button" class="tm-f" data-f="home">Houses &amp; Apartments</button>
+      <button type="button" class="tm-f" data-f="shop">Shops &amp; Offices</button>
     </div>
     <div class="tm-grid" id="tm-grid"></div>
   </section>
@@ -236,10 +236,10 @@ button{font:inherit}
   </section>
 </main>
 
-<footer class="tm-foot-site">© <span id="year"></span> Temer Properties · Temer Real Estate Addis Ababa</footer>
+<footer class="tm-foot-site">© <span id="year"></span> Temer Properties · Real Estate in Addis Ababa</footer>
 
 <nav class="tm-sticky" aria-label="Contact">
-  <a class="tm-s-call" href="tel:+251961435054">📞 ይደውሉ · Call</a>
+  <a class="tm-s-call" href="tel:+251961435054">📞 Call</a>
   <a class="tm-s-wa" href="https://wa.me/251961435054?text=Hello%20Temer%20Real%20Estate%2C%20I%20need%20more%20information%20about%20real%20estate%20in%20Addis%20Ababa.">💬 WhatsApp</a>
 </nav>
 
@@ -457,23 +457,38 @@ button{font:inherit}
 
   // 4. Property cards on the page (same list as the picker)
   var WA_BASE = 'https://wa.me/251961435054?text=';
+  var LANDING_COPY = {
+    'bulgaria-office': {badge:'HOT', loc:'Bulgaria (Behind the African Union)', name:'Office', price:'ETB 877,500 down payment', more:'Full price: ETB 3,510,000'},
+    'megenagna-penthouse': {badge:'Only 1 left!', loc:'Megenagna', name:'Penthouse', price:'ETB 74,000 / m² · 20% down payment', more:'240 & 230 m² · 35% discount'},
+    'megenagna-2br': {badge:'Only 10 left!', loc:'Megenagna', name:'2-Bedroom Apartment', price:'20% down payment', more:'Apartment'},
+    'megenagna-3br': {badge:'Only 15 homes left!', loc:'Megenagna', name:'3-Bedroom Apartment', price:'20% down payment', more:'Apartment'},
+    'awareh-studio': {badge:'Only 7 units left!', loc:'Aware (Kazanchis)', name:'Studio Apartment', price:'ETB 48,000 per month', more:'Monthly payment: ETB 48,000'},
+    'ayat-3br': {badge:'Only 3 homes left!', loc:'Ayat Feres Bet', name:'3-Bedroom Apartment', price:'180 m²', more:'Handover in 6 months'},
+    'bulgaria-1br': {badge:'Available', loc:'Bulgaria', name:'1-Bedroom Apartment', price:'Available', more:'Apartment'},
+    'gelan-shop': {badge:'Only 6 shops left!', loc:'Gelan Condominium', name:'Shop', price:'ETB 625,000 down payment', more:'Full price: ETB 2,500,000 · Commercial mall'},
+    'bulgaria-shop': {badge:'New shop!', loc:'Bulgaria (Behind the African Union)', name:'Shop', price:'ETB 660,000 down payment', more:'Full price: ETB 2,650,000'},
+    'sarbet-shop': {badge:'New shop!', loc:'Sar Bet Square', name:'Shop', price:'ETB 852,000 down payment', more:'Full price: ETB 3,410,000'},
+    'piassa-shop': {badge:'Only 3 shops left!', loc:'Piassa', name:'Shop', price:'Ground floor', more:'Ground-floor retail shop'}
+  };
+
   function renderGrid(filter) {
     var grid = document.getElementById('tm-grid');
     if (!grid) return;
     grid.innerHTML = '';
     PROJECTS.forEach(function (proj) {
       if (filter !== 'all' && proj.type !== filter) return;
-      var msg = 'Hello Temer Real Estate, I am interested in: ' + proj.loc + ' – ' + proj.name + ' (' + proj.price + ')';
+      var copy = LANDING_COPY[proj.id] || {badge:proj.badge, loc:proj.loc, name:proj.name, price:proj.price, more:proj.more};
+      var msg = 'Hello Temer Real Estate, I am interested in: ' + copy.loc + ' – ' + copy.name + ' (' + copy.price + ')';
       var card = document.createElement('article');
       card.className = 'tm-pc' + (proj.hot ? ' hot' : '');
       card.innerHTML =
-        '<span class="tm-pc-badge' + (proj.ok ? ' ok' : '') + '">' + esc(proj.badge) + '</span>' +
-        '<div class="tm-pc-loc">' + esc(proj.loc) + '</div>' +
-        '<h3 class="tm-pc-name">' + esc(proj.name) + '</h3>' +
-        '<div class="tm-pc-price">' + esc(proj.price) + '</div>' +
-        '<div class="tm-pc-more">' + esc(proj.more) + '</div>' +
+        '<span class="tm-pc-badge' + (proj.ok ? ' ok' : '') + '">' + esc(copy.badge) + '</span>' +
+        '<div class="tm-pc-loc">' + esc(copy.loc) + '</div>' +
+        '<h3 class="tm-pc-name">' + esc(copy.name) + '</h3>' +
+        '<div class="tm-pc-price">' + esc(copy.price) + '</div>' +
+        '<div class="tm-pc-more">' + esc(copy.more) + '</div>' +
         '<div class="tm-pc-btns">' +
-          '<a class="tm-pc-call" href="tel:+251961435054" data-project="' + esc(proj.id) + '">📞 ይደውሉ</a>' +
+          '<a class="tm-pc-call" href="tel:+251961435054" data-project="' + esc(proj.id) + '">📞 Call</a>' +
           '<a class="tm-pc-wa" href="' + WA_BASE + encodeURIComponent(msg) + '">💬 WhatsApp</a>' +
         '</div>';
       grid.appendChild(card);
