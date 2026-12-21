@@ -962,25 +962,68 @@ gtag('config', 'AW-18640052440');
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
-<!-- Call button: visitor picks a project first, then the phone dials. WhatsApp: counted + ad reference added to the message. -->
+<!-- Call button: visitor picks an available property first, then the phone dials. WhatsApp: counted + ad reference added to the message. -->
 <style>
-  #tm-picker{position:fixed;inset:0;z-index:99999;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font-family:inherit}
+  #tm-picker{position:fixed;inset:0;z-index:99999;display:none;align-items:flex-end;justify-content:center;background:rgba(20,26,8,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
   #tm-picker.open{display:flex}
-  #tm-picker .tm-box{background:#fff;width:100%;max-width:440px;border-radius:18px 18px 0 0;padding:20px 16px 24px;box-shadow:0 -6px 24px rgba(0,0,0,.25);max-height:90vh;overflow:auto}
-  @media(min-width:600px){#tm-picker{align-items:center}#tm-picker .tm-box{border-radius:18px}}
-  #tm-picker h3{margin:0 0 4px;font-size:19px;color:#1d3b1f}
-  #tm-picker p{margin:0 0 14px;font-size:14px;color:#555}
-  #tm-picker button.tm-site{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;border:1.5px solid #7aa83a;border-radius:12px;background:#f6faf0;font-size:16px;color:#1d3b1f;cursor:pointer}
-  #tm-picker button.tm-site small{display:block;font-size:12.5px;color:#666;margin-top:2px}
-  #tm-picker button.tm-site:active{background:#e3f0d0}
-  #tm-picker .tm-close{display:block;margin:6px auto 0;background:none;border:0;color:#777;font-size:14px;cursor:pointer;padding:8px}
+  #tm-picker *{box-sizing:border-box}
+  #tm-picker .tm-sheet{width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;background:#FBFBF6;border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.35);font-family:"Noto Sans Ethiopic",system-ui,sans-serif;color:#232A15;animation:tmUp .28s ease-out}
+  @keyframes tmUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  @media(min-width:620px){#tm-picker{align-items:center}#tm-picker .tm-sheet{border-radius:24px;max-height:86vh}}
+  #tm-picker .tm-head{position:relative;padding:18px 20px 16px;color:#fff;background:radial-gradient(circle at 85% 0%,#9DBB4A 0,#789A29 38%,#3F5412 100%)}
+  #tm-picker .tm-head:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(90deg,#E0533D 0 10px,#F08A24 10px 20px,#F6E7A8 20px 30px,#9DBB4A 30px 40px)}
+  #tm-picker .tm-kicker{font:700 11.5px/1.2 "Baloo 2","Noto Sans Ethiopic",sans-serif;letter-spacing:.06em;opacity:.9;margin:4px 0 6px}
+  #tm-picker .tm-title{font:800 21px/1.25 "Baloo 2","Noto Sans Ethiopic",sans-serif;margin:0;padding-right:36px}
+  #tm-picker .tm-sub{font-size:13px;opacity:.92;margin:6px 0 0}
+  #tm-picker .tm-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:20px;line-height:34px;cursor:pointer}
+  #tm-picker .tm-chips{display:flex;gap:8px;padding:12px 16px 4px;overflow-x:auto}
+  #tm-picker .tm-chip{flex:0 0 auto;border:1.5px solid #D9D6C3;background:#fff;color:#232A15;border-radius:999px;padding:7px 14px;font:700 13.5px/1 "Baloo 2","Noto Sans Ethiopic",sans-serif;cursor:pointer}
+  #tm-picker .tm-chip.on{background:#789A29;border-color:#789A29;color:#fff}
+  #tm-picker .tm-list{overflow-y:auto;padding:10px 14px 6px;-webkit-overflow-scrolling:touch}
+  #tm-picker .tm-card{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:16px 0 0;padding:20px 14px 14px 16px;background:#fff;border:1.5px solid #ECE9DA;border-radius:18px;box-shadow:0 2px 10px rgba(35,42,21,.06);cursor:pointer;font-family:inherit;color:inherit}
+  #tm-picker .tm-card.hot{border-color:#E0533D;background:linear-gradient(#FFF4F1,#fff 60%)}
+  #tm-picker .tm-card:active{transform:scale(.985)}
+  #tm-picker .tm-badge{position:absolute;top:-11px;left:12px;padding:3px 11px 3px 9px;border-radius:999px;color:#fff;font:700 11.5px/1.4 "Baloo 2","Noto Sans Ethiopic",sans-serif;background:linear-gradient(90deg,#E0533D,#F08A24);box-shadow:0 3px 8px rgba(224,83,61,.35)}
+  #tm-picker .tm-badge:before{content:"● ";font-size:8px;vertical-align:2px}
+  #tm-picker .tm-badge.ok{background:linear-gradient(90deg,#789A29,#9DBB4A);box-shadow:0 3px 8px rgba(120,154,41,.35)}
+  #tm-picker .tm-info{flex:1;min-width:0}
+  #tm-picker .tm-loc,#tm-picker .tm-name,#tm-picker .tm-price,#tm-picker .tm-more{display:block}
+  #tm-picker .tm-loc{font:700 12.5px/1.3 "Baloo 2","Noto Sans Ethiopic",sans-serif;color:#B09047}
+  #tm-picker .tm-loc:before{content:"📍";margin-right:4px;font-size:11px}
+  #tm-picker .tm-name{font:800 17px/1.3 "Baloo 2","Noto Sans Ethiopic",sans-serif;margin:2px 0}
+  #tm-picker .tm-price{font:700 13.5px/1.35 "Baloo 2","Noto Sans Ethiopic",sans-serif;color:#E0533D}
+  #tm-picker .tm-more{font-size:12px;color:#6B6F5E;margin-top:1px}
+  #tm-picker .tm-call{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#E0533D;color:#fff;font-size:20px;box-shadow:0 4px 12px rgba(224,83,61,.4)}
+  #tm-picker .tm-foot{padding:10px 16px 16px;text-align:center}
+  #tm-picker .tm-cancel{background:none;border:0;color:#6B6F5E;font:600 14px/1 "Noto Sans Ethiopic",sans-serif;padding:10px 18px;cursor:pointer}
+  #tm-picker .tm-head,#tm-picker .tm-chips,#tm-picker .tm-foot{flex-shrink:0}
+  #tm-picker h3,#tm-picker p{text-shadow:none;letter-spacing:normal;text-transform:none}
+  #tm-picker .tm-kicker,#tm-picker .tm-title,#tm-picker .tm-sub{color:#fff !important}
+  #tm-picker .tm-chips{min-height:52px;align-items:center}
+  #tm-picker .tm-chip{min-height:34px;white-space:nowrap}
+  #tm-picker button{text-transform:none;letter-spacing:normal;outline-offset:2px}
+  #tm-picker .tm-card,#tm-picker .tm-card *{color:#232A15}
+  #tm-picker .tm-card .tm-loc{color:#B09047 !important}
+  #tm-picker .tm-card .tm-price{color:#E0533D !important}
+  #tm-picker .tm-card .tm-more{color:#6B6F5E !important}
+  #tm-picker .tm-card .tm-badge{color:#fff !important}
+  #tm-picker .tm-call svg{width:22px;height:22px;fill:#fff}
 </style>
-<div id="tm-picker" role="dialog" aria-modal="true" aria-labelledby="tm-picker-title">
-  <div class="tm-box">
-    <h3 id="tm-picker-title">Which project would you like to ask about?</h3>
-    <p>የትኛውን ፕሮጀክት በተመለከተ መደወል ይፈልጋሉ? Choose one and we'll call you through right away.</p>
-    <div id="tm-sites"></div>
-    <button type="button" class="tm-close" id="tm-close">Cancel</button>
+<div id="tm-picker" role="dialog" aria-modal="true" aria-labelledby="tm-title">
+  <div class="tm-sheet">
+    <div class="tm-head">
+      <div class="tm-kicker">TEMER REAL ESTATE · ቴምር ሪል እስቴት</div>
+      <h3 class="tm-title" id="tm-title">ስለ የትኛው ንብረት መደወል ይፈልጋሉ?</h3>
+      <p class="tm-sub">Which property are you calling about? Tap one and we'll connect your call.</p>
+      <button type="button" class="tm-x" id="tm-x" aria-label="Close">×</button>
+    </div>
+    <div class="tm-chips" id="tm-chips">
+      <button type="button" class="tm-chip on" data-f="all">ሁሉም</button>
+      <button type="button" class="tm-chip" data-f="home">ቤት / አፓርትመንት</button>
+      <button type="button" class="tm-chip" data-f="shop">ሱቅ / Shop</button>
+    </div>
+    <div class="tm-list" id="tm-sites"></div>
+    <div class="tm-foot"><button type="button" class="tm-cancel" id="tm-close">ይቅር · Cancel</button></div>
   </div>
 </div>
 <script>
@@ -989,14 +1032,20 @@ gtag('config', 'AW-18640052440');
   var WHATSAPP     = 'AW-18640052440/iWojCKDWhM8dENjBorhF';   // "Contact" (WhatsApp tap)
   var KEY = 'temer_ad_click';
 
-  // Projects shown in the call picker. Edit this list to add or remove projects.
+  // Available properties (from offer.temerrealestatesales.com). Edit this list when stock changes.
+  // type: 'home' or 'shop'. badge: the label on top. hot: highlighted card. ok: green badge.
   var PROJECTS = [
-    { name: 'Megenagna',             note: 'መገናኛ · 35% discount, 40/60 payment' },
-    { name: 'Bulgaria / Sarbet',     note: 'ቡልጋሪያ / ሳርቤት · from 1.5M birr down payment' },
-    { name: 'Around CDC / Garment',  note: 'ጋርመንት አካባቢ' },
-    { name: 'Sumale Tera',           note: 'ሱማሌ ተራ' },
-    { name: 'Ayat Liju',             note: 'አያት ልጁ' },
-    { name: 'Penthouse at Megenagna', note: 'ፔንትሃውስ በመገናኛ' }
+    { id: 'bulgaria-office', type: 'shop', hot: true, badge: '🔥 HOT',        loc: 'ቡልጋሪያ (አፍሪካ ህብረት ጀርባ)', name: 'ቢሮ (Office)', price: '877,500 ብር ቅድመ ክፍያ', more: 'ሙሉ ክፍያ 3,510,000 ብር' },
+    { id: 'megenagna-penthouse', type: 'home', badge: '1 ብቻ ቀረ!',            loc: 'መገናኛ', name: 'Penthouse', price: 'ETB 74,000 / m² · 20% ቅድመ ክፍያ', more: '240 & 230 ካሬ · 35% ቅናሽ' },
+    { id: 'megenagna-2br',  type: 'home', badge: '10 ብቻ ቀረ!',              loc: 'መገናኛ', name: 'ባለ 2 መኝታ', price: '20% ቅድመ ክፍያ', more: 'አፓርትመንት' },
+    { id: 'megenagna-3br',  type: 'home', badge: '15 ቤት ብቻ ቀረ!',           loc: 'መገናኛ', name: 'ባለ 3 መኝታ', price: '20% ቅድመ ክፍያ', more: 'አፓርትመንት' },
+    { id: 'awareh-studio',  type: 'home', badge: '7 ቤት ብቻ ቀረ!',            loc: 'አዋሬ (ካዛንቺስ)', name: 'ስቱዲዮ', price: 'በወር 48,000 ብር', more: 'በወር 48ሺ እየከፈሉ' },
+    { id: 'ayat-3br',       type: 'home', badge: '3 ቤት ብቻ ቀረ!',            loc: 'አያት ፈረስ ቤት', name: 'ባለ 3 መኝታ', price: '180 ካሬ', more: 'በ 6 ወር የሚረከቡት' },
+    { id: 'bulgaria-1br',   type: 'home', badge: 'Available', ok: true,      loc: 'ቡልጋሪያ', name: 'ባለ 1 መኝታ', price: 'Available', more: 'አፓርትመንት' },
+    { id: 'gelan-shop',     type: 'shop', badge: '6 ሱቅ ብቻ ቀረ!',            loc: 'ገላን ኮንዶሚንየም', name: 'ሱቅ', price: '625,000 ብር ቅድመ ክፍያ', more: 'ሙሉ ክፍያ 2,500,000 ብር · የንግድ ሞል' },
+    { id: 'bulgaria-shop',  type: 'shop', badge: 'አዲስ ሱቅ!',                loc: 'ቡልጋሪያ (አፍሪካ ህብረት ጀርባ)', name: 'ሱቅ', price: '660,000 ብር ቅድመ ክፍያ', more: 'ሙሉ ክፍያ 2,650,000 ብር' },
+    { id: 'sarbet-shop',    type: 'shop', badge: 'አዲስ ሱቅ!',                loc: 'ሳር ቤት አደባባይ', name: 'ሱቅ', price: '852,000 ብር ቅድመ ክፍያ', more: 'ሙሉ ክፍያ 3,410,000 ብር' },
+    { id: 'piassa-shop',    type: 'shop', badge: '3 ሱቅ ብቻ ቀረ!',            loc: 'ፒያሳ', name: 'ሱቅ', price: 'Ground ላይ', more: 'Ground ላይ ያለ ሱቅ' }
   ];
 
   // 1. Remember the Google Ads click ID (gclid, or gbraid/wbraid on iPhone) for 90 days
@@ -1027,37 +1076,64 @@ gtag('config', 'AW-18640052440');
     } catch (e) {}
     return true;
   }
-  function send(sendTo, type, extra) {
+  function send(sendTo, type) {
     if (typeof gtag !== 'function' || !firstToday(type)) return;
-    var params = { 'send_to': sendTo, 'transport_type': 'beacon' };
-    for (var k in (extra || {})) params[k] = extra[k];
-    gtag('event', 'conversion', params);
+    gtag('event', 'conversion', { 'send_to': sendTo, 'transport_type': 'beacon' });
   }
 
-  // 3. Call picker
-  var picker, telHref = null;
-  function buildPicker() {
-    picker = document.getElementById('tm-picker');
-    var list = document.getElementById('tm-sites');
+  // 3. Property picker shown before every call
+  var picker, list, telHref = null, fontsLoaded = false;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function loadFonts() {
+    if (fontsLoaded) return; fontsLoaded = true;
+    var l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap';
+    document.head.appendChild(l);
+  }
+  function render(filter) {
+    list.innerHTML = '';
     PROJECTS.forEach(function (proj) {
+      if (filter !== 'all' && proj.type !== filter) return;
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'tm-site';
-      b.innerHTML = '<span>🏢</span><span>' + proj.name + '<small>' + proj.note + '</small></span>';
+      b.className = 'tm-card' + (proj.hot ? ' hot' : '');
+      b.innerHTML =
+        '<span class="tm-badge' + (proj.ok ? ' ok' : '') + '">' + esc(proj.badge) + '</span>' +
+        '<span class="tm-info"><span class="tm-loc">' + esc(proj.loc) + '</span>' +
+        '<span class="tm-name">' + esc(proj.name) + '</span>' +
+        '<span class="tm-price">' + esc(proj.price) + '</span>' +
+        '<span class="tm-more">' + esc(proj.more) + '</span></span>' +
+        '<span class="tm-call" aria-hidden="true"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z\"/></svg></span>';
+      b.setAttribute('aria-label', 'Call about ' + proj.loc + ' ' + proj.name);
       b.addEventListener('click', function () {
-        try { window.dataLayer.push({ event: 'call_project_selected', project: proj.name }); } catch (e) {}
-        send(CALL_PROJECT, 'call', {});
+        try { window.dataLayer.push({ event: 'call_project_selected', project: proj.id }); } catch (e) {}
+        send(CALL_PROJECT, 'call');
         closePicker();
         var go = telHref;
         setTimeout(function () { window.location.href = go; }, 150);
       });
       list.appendChild(b);
     });
-    document.getElementById('tm-close').addEventListener('click', closePicker);
-    picker.addEventListener('click', function (e) { if (e.target === picker) closePicker(); });
   }
-  function openPicker(href) { telHref = href; picker.classList.add('open'); }
-  function closePicker() { picker.classList.remove('open'); }
+  function buildPicker() {
+    picker = document.getElementById('tm-picker');
+    list = document.getElementById('tm-sites');
+    render('all');
+    Array.prototype.forEach.call(document.querySelectorAll('#tm-chips .tm-chip'), function (c) {
+      c.addEventListener('click', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('#tm-chips .tm-chip'), function (x) { x.classList.remove('on'); });
+        c.classList.add('on');
+        render(c.getAttribute('data-f'));
+        list.scrollTop = 0;
+      });
+    });
+    document.getElementById('tm-close').addEventListener('click', closePicker);
+    document.getElementById('tm-x').addEventListener('click', closePicker);
+    picker.addEventListener('click', function (e) { if (e.target === picker) closePicker(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePicker(); });
+  }
+  function openPicker(href) { telHref = href; loadFonts(); picker.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closePicker() { picker.classList.remove('open'); document.body.style.overflow = ''; }
 
   document.addEventListener('click', function (event) {
     var link = event.target.closest ? event.target.closest('a[href]') : null;
@@ -1084,7 +1160,7 @@ gtag('config', 'AW-18640052440');
           }
         } catch (e) {}
       }
-      send(WHATSAPP, 'whatsapp', {});
+      send(WHATSAPP, 'whatsapp');
     }
   }, true);
 
